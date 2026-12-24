@@ -17,15 +17,14 @@ Set these on Vercel under Project > Settings > Environment Variables, then redep
 
 | Setting | What it does |
 | --- | --- |
-| `ENQUIRY_TO_EMAIL`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | Delivers the quote and contact forms to the company mailbox. Until all are set, the forms are switched off and ask visitors to call. |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Turns on the WhatsApp buttons. Until it is set, the floating button is a phone link. |
+| `ENQUIRY_TO_EMAIL`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | Delivers the quote and contact forms to the company mailbox. Until all are set, the forms cannot be emailed and offer WhatsApp or a call instead. |
 | `NEXT_PUBLIC_SITE_URL` | The public web address, used by search engines and link previews. |
 
 ## Change the content
 
 | To change | Edit |
 | --- | --- |
-| Phone numbers, address, registration details, menu | `src/data/site.ts` |
+| Phone numbers, WhatsApp number, address, registration details, menu | `src/data/site.ts` |
 | Products | `src/data/products.ts` |
 | Colours in the stone gallery | `src/data/stones.ts` |
 | Services | `src/data/services.ts` |

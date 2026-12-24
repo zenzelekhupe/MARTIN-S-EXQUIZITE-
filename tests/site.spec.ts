@@ -100,3 +100,15 @@ test("the slideshow can be paused", async ({ page }) => {
   await page.getByRole("button", { name: "Pause slideshow" }).click({ timeout: 10_000 });
   await expect(page.getByRole("button", { name: "Play slideshow" })).toBeVisible();
 });
+
+test("WhatsApp buttons open a chat with the company, carrying what was typed", async ({ page, context }) => {
+  await context.route("https://wa.me/**", (route) => route.fulfill({ body: "chat" }));
+  await page.goto("/quote");
+  await expect(page.getByRole("link", { name: "WhatsApp us" })).toHaveAttribute("href", /^https:\/\/wa\.me\/27833165335\?text=/);
+  await page.locator("[name=name]").fill("Test Visitor");
+  const popup = context.waitForEvent("page");
+  await page.getByRole("button", { name: "Send on WhatsApp instead" }).click();
+  const chat = await popup;
+  await chat.waitForURL(/wa\.me/);
+  expect(new URL(chat.url()).searchParams.get("text")).toContain("Test Visitor");
+});

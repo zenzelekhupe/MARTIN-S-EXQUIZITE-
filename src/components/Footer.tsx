@@ -74,6 +74,7 @@ export function Footer() {
         <p>
           <Link href="/credits">Photography credits</Link>
         </p>
+        <p>Design by Top Service Solutions</p>
       </div>
     </footer>
   );

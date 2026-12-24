@@ -12,6 +12,8 @@ export const site = {
     { label: "+27 83 316 5335", href: "tel:+27833165335" },
     { label: "+27 28 294 3718", href: "tel:+27282943718" },
   ],
+  /** WhatsApp number in international format, digits only. */
+  whatsapp: "27833165335",
   address: {
     street: "72 David Street",
     suburb: "Deboir Park",
@@ -42,11 +44,8 @@ export const siteUrl =
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : "http://localhost:3000");
 
-const whatsappNumber = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, "");
-
-/** Null until a WhatsApp number has been confirmed and configured. */
-export function whatsappLink(message: string): string | null {
-  return whatsappNumber ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}` : null;
+export function whatsappLink(message: string): string {
+  return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
 }
 
 export function quoteLink(params: { service?: string; material?: string; look?: string }): string {

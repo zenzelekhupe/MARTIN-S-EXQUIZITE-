@@ -125,7 +125,7 @@ test("the server rejects disguised files, automated senders, other sites and rep
 test("without a mailbox the forms say so and nothing can be sent", async ({ page, request }) => {
   for (const path of ["/quote", "/contact"]) {
     await page.goto(`http://localhost:3102${path}`);
-    await expect(page.getByText("Online enquiries are not switched on yet.")).toBeVisible();
+    await expect(page.getByText("This form cannot be emailed yet.")).toBeVisible();
     await expect(page.locator("form button[type=submit]")).toBeDisabled();
   }
   const response = await request.post("http://localhost:3102/api/enquiry", { multipart: { name: "x" } });

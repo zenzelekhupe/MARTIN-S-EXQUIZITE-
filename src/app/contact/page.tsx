@@ -35,11 +35,9 @@ export default function ContactPage() {
                 </a>
               </p>
             ))}
-            {whatsapp && (
-              <a className={`btn ${styles.whatsapp}`} href={whatsapp} target="_blank" rel="noopener">
-                <WhatsappLogoIcon size={22} aria-hidden /> WhatsApp us
-              </a>
-            )}
+            <a className={`btn ${styles.whatsapp}`} href={whatsapp} target="_blank" rel="noopener">
+              <WhatsappLogoIcon size={22} aria-hidden /> WhatsApp us
+            </a>
           </div>
           <div>
             <h2>Registered office</h2>

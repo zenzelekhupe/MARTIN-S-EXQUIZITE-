@@ -116,7 +116,7 @@ export function EnquiryForm({ kind, enabled, defaults = {} }: Props) {
       .filter(([, value]) => value)
       .map(([key, value]) => `${fieldLabels[key]}: ${value}`);
     const link = whatsappLink(["Hello, I would like to enquire about stone for a project.", ...lines].join("\n"));
-    if (link) window.open(link, "_blank", "noopener");
+    window.open(link, "_blank", "noopener");
   };
 
   const phoneLink = <a href={site.phones[0].href}>{site.phones[0].label}</a>;
@@ -191,7 +191,8 @@ export function EnquiryForm({ kind, enabled, defaults = {} }: Props) {
     <form ref={form} className={styles.form} onSubmit={submit} noValidate aria-label={kind === "quote" ? "Quotation request" : "Contact"}>
       {!enabled && (
         <p className={styles.notice} data-wide>
-          <strong>Online enquiries are not switched on yet.</strong> Please call {phoneLink} and we will take your details.
+          <strong>This form cannot be emailed yet.</strong> Fill it in and choose Send on WhatsApp, or call {phoneLink}.
+          {kind === "quote" && " Add your photographs in the WhatsApp chat."}
         </p>
       )}
       <input type="hidden" name="kind" value={kind} />
@@ -257,15 +258,15 @@ export function EnquiryForm({ kind, enabled, defaults = {} }: Props) {
           <button type="submit" className="btn" disabled={!enabled || preparing || status.state === "sending"}>
             {status.state === "sending" ? "Sending" : kind === "quote" ? "Send quote request" : "Send message"}
           </button>
-          {whatsappLink("") && (
-            <button type="button" className="btn" data-variant="outline" onClick={openWhatsApp}>
-              <WhatsappLogoIcon size={22} aria-hidden /> Send on WhatsApp instead
-            </button>
-          )}
+          <button type="button" className="btn" data-variant={enabled ? "outline" : undefined} onClick={openWhatsApp}>
+            <WhatsappLogoIcon size={22} aria-hidden /> {enabled ? "Send on WhatsApp instead" : "Send on WhatsApp"}
+          </button>
         </div>
-        <p className={styles.hint}>
-          Your details{kind === "quote" ? " and files" : ""} are emailed to {site.name} so that we can reply to you.
-        </p>
+        {enabled && (
+          <p className={styles.hint}>
+            Your details{kind === "quote" ? " and files" : ""} are emailed to {site.name} so that we can reply to you.
+          </p>
+        )}
       </div>
     </form>
   );
