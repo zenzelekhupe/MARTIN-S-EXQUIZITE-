@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const pages = ["/", "/about", "/products", "/services", "/projects", "/quote", "/contact", "/credits"];
+const pages = ["/", "/about", "/products", "/services", "/projects", "/quote", "/contact"];
 
 test("every internal link leads to a page, and every # link to a section", async ({ page, request }) => {
   const links = new Set<string>();

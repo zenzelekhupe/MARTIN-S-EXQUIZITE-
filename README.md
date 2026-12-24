@@ -36,5 +36,5 @@ Set these on Vercel under Project > Settings > Environment Variables, then redep
 1. Put the photograph in `src/assets/company`.
 2. Add an entry to `companyProjects` in `src/data/projects.ts`.
 
-Photographs in `src/assets/photos` and `src/assets/stone` are royalty-free images from Unsplash, credited on `/credits`.
+Photographs in `src/assets/photos` and `src/assets/stone` are royalty-free images from Unsplash, listed in `src/assets/PHOTO-SOURCES.md`.
 They are illustrative. Never list one under `companyProjects`.

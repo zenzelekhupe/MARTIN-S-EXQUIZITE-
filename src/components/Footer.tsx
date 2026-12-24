@@ -71,9 +71,6 @@ export function Footer() {
         </p>
         <p>Company registration number {site.registration}</p>
         <p>VAT number {site.vat}</p>
-        <p>
-          <Link href="/credits">Photography credits</Link>
-        </p>
         <p>Design by Top Service Solutions</p>
       </div>
     </footer>
