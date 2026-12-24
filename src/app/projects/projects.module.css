@@ -1,0 +1,9 @@
+.own {
+  padding-bottom: var(--section);
+}
+
+.intro {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}

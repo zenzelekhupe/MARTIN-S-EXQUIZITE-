@@ -1,0 +1,180 @@
+.wall {
+  display: flex;
+  gap: 5px;
+  height: clamp(32rem, 76vh, 44rem);
+}
+
+.slab {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--teal-ink);
+  color: var(--white);
+  transition: flex-grow 0.8s var(--ease);
+}
+
+.slab[data-open="true"] {
+  flex-grow: 7;
+}
+
+/* Fixed width, centred: the photograph is uncovered instead of being squashed and stretched. */
+.media {
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: max(58vw, 100%);
+  transform: translateX(-50%);
+}
+
+.media img {
+  object-fit: cover;
+}
+
+.photo {
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.slab[data-open="true"] .photo {
+  opacity: 1;
+}
+
+.media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(9 20 24 / 0.82), rgb(9 20 24 / 0.1) 60%);
+}
+
+.slab[data-open="true"] .media::after {
+  background:
+    linear-gradient(to right, rgb(9 20 24 / 0.55), transparent 62%),
+    linear-gradient(to top, rgb(9 20 24 / 0.86), rgb(9 20 24 / 0.1) 65%);
+}
+
+.tab {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  padding: 0 0 1.75rem;
+  border: 0;
+  background: none;
+  color: var(--white);
+}
+
+.tab:focus-visible {
+  outline-color: var(--white);
+  outline-offset: -8px;
+}
+
+.tab span {
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: opacity 0.3s 0.3s;
+}
+
+.slab[data-open="true"] .tab {
+  pointer-events: none;
+}
+
+.slab[data-open="true"] .tab span {
+  opacity: 0;
+  transition-delay: 0s;
+}
+
+.panel {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  bottom: 0;
+  width: min(34rem, 50vw);
+  padding: clamp(1.5rem, 3vw, 3rem);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s, visibility 0.2s;
+}
+
+.slab[data-open="true"] .panel {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.5s 0.4s, visibility 0s 0.2s;
+}
+
+.panel h3 {
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  margin-bottom: 0.6rem;
+}
+
+.uses {
+  margin: 0.6rem 0 1.5rem;
+  font-size: 1rem;
+  color: var(--stone);
+}
+
+@media (max-width: 1000px) {
+  .wall {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: 2.5rem 1.25rem;
+    height: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .slab {
+    overflow: visible;
+    background: none;
+    color: inherit;
+  }
+
+  .media {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    transform: none;
+  }
+
+  .media::after,
+  .slab[data-open="true"] .media::after,
+  .raw,
+  .tab {
+    display: none;
+  }
+
+  .photo {
+    opacity: 1;
+  }
+
+  .panel,
+  .slab[data-open="true"] .panel {
+    position: static;
+    width: auto;
+    padding: 1.1rem 0 0;
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .panel h3 {
+    font-size: 1.6rem;
+  }
+
+  .uses {
+    color: var(--grey);
+    margin-bottom: 0.9rem;
+  }
+
+  .panel :global(.btn) {
+    min-height: 2.75rem;
+    padding: 0.5rem 1.25rem;
+    border-color: var(--teal-strong);
+    color: var(--teal-strong);
+  }
+}

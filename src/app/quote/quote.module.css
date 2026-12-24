@@ -1,0 +1,31 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: clamp(3rem, 7vw, 8rem);
+  padding-bottom: var(--section);
+}
+
+.aside {
+  align-self: start;
+  padding: clamp(1.75rem, 3vw, 2.75rem);
+  background: var(--off-white);
+}
+
+.aside h2 {
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+}
+
+.aside ul {
+  display: grid;
+  gap: 0.6rem;
+  margin-bottom: 2.25rem;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+
+@media (max-width: 1000px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,170 @@
+.gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 4.5rem);
+}
+
+.sample {
+  --x: 35%;
+  position: relative;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  background: var(--stone-pale);
+}
+
+.sample img {
+  object-fit: cover;
+  transition: filter 0.5s ease;
+  animation: appear 0.6s ease both;
+}
+
+.sample::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.sample[data-finish="polished"] img {
+  filter: contrast(1.08) saturate(1.12);
+}
+
+.sample[data-finish="polished"]::after {
+  opacity: 1;
+  background: linear-gradient(
+    105deg,
+    transparent calc(var(--x) - 22%),
+    rgb(255 255 255 / 0.34) calc(var(--x) - 6%),
+    rgb(255 255 255 / 0.12) calc(var(--x) + 1%),
+    rgb(255 255 255 / 0.3) calc(var(--x) + 5%),
+    transparent calc(var(--x) + 16%)
+  );
+}
+
+.sample[data-finish="honed"] img {
+  filter: contrast(0.86) saturate(0.82) brightness(1.05);
+}
+
+.sample[data-finish="leathered"] img {
+  filter: contrast(0.98) saturate(0.95) brightness(0.92);
+}
+
+.sample[data-finish="leathered"]::after {
+  opacity: 0.55;
+  mix-blend-mode: soft-light;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.045 .06' numOctaves='3' stitchTiles='stitch' result='t'/%3E%3CfeDiffuseLighting in='t' lighting-color='white' surfaceScale='7'%3E%3CfeDistantLight azimuth='45' elevation='42'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.about {
+  padding-top: 1.25rem;
+  max-width: 40rem;
+}
+
+.about p {
+  margin-top: 0.35rem;
+  color: var(--grey);
+}
+
+.controls {
+  display: grid;
+  align-content: start;
+  gap: 1.75rem;
+  justify-items: start;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.options legend {
+  margin-bottom: 0.6rem;
+  padding: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+}
+
+.options label {
+  position: relative;
+  cursor: pointer;
+}
+
+.options input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.options span {
+  display: block;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--stone);
+  background: var(--white);
+  font-size: 1rem;
+  line-height: 1.5;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.options input:checked + span {
+  background: var(--teal-deep);
+  border-color: var(--teal-deep);
+  color: var(--white);
+}
+
+.options input:focus-visible + span {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4.75rem, 1fr));
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.swatches button {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--stone-pale);
+}
+
+.swatches img {
+  object-fit: cover;
+}
+
+.swatches button[aria-pressed="true"] {
+  outline: 3px solid var(--teal-strong);
+  outline-offset: 2px;
+}
+
+.note {
+  font-size: 0.95rem;
+  color: var(--grey);
+  max-width: 34rem;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 1000px) {
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+}

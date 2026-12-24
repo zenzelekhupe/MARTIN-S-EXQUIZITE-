@@ -1,0 +1,119 @@
+.jump {
+  position: sticky;
+  top: calc(var(--header-h) + 1px);
+  z-index: 30;
+  background: var(--teal-deep);
+  color: var(--white);
+}
+
+/* Lines up with the end of the logo tab, which hangs over this bar. */
+.jump ul {
+  display: flex;
+  gap: clamp(1.25rem, 2.5vw, 2.5rem);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.jump li:first-child {
+  margin-left: 13rem;
+}
+
+.jump a {
+  display: block;
+  padding: 0.9rem 0;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.jump a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+.product {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  scroll-margin-top: calc(var(--header-h) + 3rem);
+}
+
+.product:nth-of-type(even) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  background: var(--off-white);
+}
+
+.product:nth-of-type(even) .photo {
+  order: 2;
+}
+
+.photo {
+  position: relative;
+  min-height: clamp(20rem, 60vw, 52rem);
+}
+
+.photo img {
+  object-fit: cover;
+}
+
+.body {
+  align-self: center;
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  padding: clamp(3rem, 5vw, 5.5rem) clamp(1.5rem, 4.5vw, 5rem);
+}
+
+.body p {
+  max-width: 34rem;
+}
+
+.body h3 {
+  margin-top: 0.75rem;
+  font-size: 1.3rem;
+}
+
+.looks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  width: 100%;
+  margin-bottom: 1.25rem;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.look {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  margin-bottom: 0.5rem;
+}
+
+.look img {
+  object-fit: cover;
+}
+
+.galleryTitle {
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+@media (max-width: 1000px) {
+  .product,
+  .product:nth-of-type(even) {
+    grid-template-columns: 1fr;
+  }
+
+  .product:nth-of-type(even) .photo {
+    order: 0;
+  }
+
+  .photo {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (max-width: 900px) {
+  .jump li:first-child {
+    margin-left: 0;
+  }
+}

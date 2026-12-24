@@ -1,0 +1,128 @@
+.introGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: clamp(2.5rem, 6vw, 7rem);
+  align-items: center;
+}
+
+.introGrid h2 {
+  margin-bottom: 1.75rem;
+}
+
+.introGrid img {
+  width: 100%;
+  height: clamp(20rem, 48vw, 44rem);
+  object-fit: cover;
+}
+
+@media (min-width: 901px) {
+  /* The photograph runs off the right edge of the page. */
+  .introGrid img {
+    width: calc(100% + max(var(--gutter), (100vw - 96rem) / 2 + var(--gutter)));
+    max-width: none;
+  }
+
+  .intro {
+    overflow-x: clip;
+  }
+}
+
+.points {
+  margin: 2rem 0;
+}
+
+.points li {
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.points li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.headRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.headRow > p {
+  max-width: 32rem;
+}
+
+.featured {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 2.5rem clamp(2.5rem, 6vw, 7rem);
+  align-items: center;
+}
+
+.ideas {
+  margin-top: clamp(3.5rem, 7vw, 6rem);
+  margin-bottom: 1.75rem;
+}
+
+.why {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  background: var(--teal-deep);
+  color: var(--white);
+}
+
+.texture {
+  position: relative;
+  min-height: 16rem;
+}
+
+.texture img {
+  object-fit: cover;
+}
+
+.whyBody {
+  padding: clamp(4rem, 8vw, 8rem) var(--gutter) clamp(4rem, 8vw, 8rem) clamp(1.5rem, 6vw, 7rem);
+}
+
+.whyBody ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 2.75rem clamp(2rem, 5vw, 5rem);
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+  max-width: 62rem;
+}
+
+.whyBody li svg {
+  color: var(--stone);
+}
+
+.whyBody li h3 {
+  margin: 0.75rem 0 0.35rem;
+  font-size: 1.45rem;
+}
+
+.whyBody li p {
+  color: #d3dfe3;
+}
+
+@media (max-width: 1000px) {
+  .why {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .whyBody {
+    padding-left: var(--gutter);
+  }
+}
+
+@media (max-width: 900px) {
+  .introGrid,
+  .featured {
+    grid-template-columns: 1fr;
+  }
+
+  .featured > :last-child {
+    order: -1;
+  }
+}
