@@ -15,7 +15,7 @@ export const site = {
   /** Shown on the site, and where the forms are delivered unless ENQUIRY_TO_EMAIL says otherwise. */
   email: "info@martinsexquizite.co.za",
   /** WhatsApp number in international format, digits only. */
-  whatsapp: "27833165335",
+  whatsapp: "27822943718",
   address: {
     street: "72 David Street",
     suburb: "Deboir Park",
