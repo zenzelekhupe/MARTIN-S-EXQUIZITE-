@@ -84,7 +84,7 @@ test("project photographs filter, open large and always say where they come from
   const ideas = page.locator("#ideas");
   for (const item of await ideas.locator("li").all()) await expect(item).toContainText("Illustrative photograph");
   await ideas.getByRole("button", { name: "Memorial stonework" }).click();
-  await expect(ideas.locator("li")).toHaveCount(3);
+  await expect(ideas.locator("li")).toHaveCount(2);
   await ideas.locator("li button").first().click();
   const viewer = page.locator("dialog[open]");
   await expect(viewer).toContainText("Illustrative photograph");

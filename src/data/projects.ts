@@ -15,7 +15,7 @@ import lobbyCorridor from "@/assets/photos/lobby-corridor.jpg";
 import lobbyReception from "@/assets/photos/lobby-reception.jpg";
 import memorialCarved from "@/assets/photos/memorial-carved.jpg";
 import memorialGranite from "@/assets/photos/memorial-granite.jpg";
-import plaqueEngraved from "@/assets/photos/plaque-engraved.jpg";
+import plaqueDateStone from "@/assets/photos/plaque-date-stone.jpg";
 import tableBreccia from "@/assets/photos/table-breccia.jpg";
 import terrazzo from "@/assets/photos/terrazzo-splashback.jpg";
 import vanityGreen from "@/assets/photos/vanity-green.jpg";
@@ -97,6 +97,6 @@ export const inspiration: GalleryItem[] = [
   { id: "vanity-green", title: "Colour below, stone above", description: "A plain pale top steadies a strong cabinet colour.", image: vanityGreen, alt: "Green double vanity with a white top beside a marble shower", categories: ["Bathroom vanities"] },
   { id: "terrazzo-splashback", title: "Terrazzo splashback", description: "Large chips of stone, cast into a playful surface.", image: terrazzo, alt: "Terrazzo splashback with orange and black chips behind wooden boards", categories: ["Custom stonework"] },
   { id: "lobby-corridor", title: "Stone-clad corridor", description: "Large panels keep the joints few and the lines clean.", image: lobbyCorridor, alt: "Corridor clad in warm textured stone", categories: ["Commercial projects"] },
-  { id: "plaque-engraved", title: "Engraved plaque", description: "Letters cut cleanly into pale stone.", image: plaqueEngraved, alt: "Pale stone plaque with engraved lettering in slanting light", categories: ["Custom stonework", "Memorial stonework"] },
+  { id: "plaque-date-stone", title: "Building date stone", description: "Numerals cut deep enough to read from the street.", image: plaqueDateStone, alt: "Grey stone plaque engraved with a building date, set in a red brick wall", categories: ["Custom stonework"] },
   { id: "kitchen-plant-worktop", title: "Worktop in evening light", description: "Low light shows the depth in a polished surface.", image: kitchenPlant, alt: "Veined worktop with a single mug in soft light", categories: ["Marble installations"] },
 ];

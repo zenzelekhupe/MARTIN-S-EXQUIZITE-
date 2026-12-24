@@ -6,7 +6,7 @@ import kitchenDarkWorktop from "@/assets/photos/kitchen-dark-worktop.jpg";
 import kitchenSplashback from "@/assets/photos/kitchen-splashback.jpg";
 import kitchenWaterfall from "@/assets/photos/kitchen-waterfall-island.jpg";
 import memorialCarved from "@/assets/photos/memorial-carved.jpg";
-import plaqueEngraved from "@/assets/photos/plaque-engraved.jpg";
+import plaqueDateStone from "@/assets/photos/plaque-date-stone.jpg";
 import tableBreccia from "@/assets/photos/table-breccia.jpg";
 import tableRound from "@/assets/photos/table-round.jpg";
 import vanityDark from "@/assets/photos/vanity-dark-marble.jpg";
@@ -103,8 +103,8 @@ export const services: Service[] = [
     description:
       "Stone plaques for buildings, openings and commemorations, made to your wording and size.",
     tellUs: "The wording, the size, and where it will be mounted.",
-    photo: plaqueEngraved,
-    photoAlt: "Close view of lettering cut into a pale stone plaque",
+    photo: plaqueDateStone,
+    photoAlt: "Grey stone plaque engraved with a building date, set in a red brick wall",
   },
   {
     slug: "memorials",
