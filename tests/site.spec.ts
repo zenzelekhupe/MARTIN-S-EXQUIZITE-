@@ -115,3 +115,13 @@ test("WhatsApp buttons open a chat with the company, carrying what was typed", a
   await chat.waitForURL(/wa\.me/);
   expect(new URL(chat.url()).searchParams.get("text")).toContain("Test Visitor");
 });
+
+test("the company email and both phone numbers are on every page", async ({ page }) => {
+  for (const path of pages) {
+    await page.goto(path);
+    const footer = page.getByRole("contentinfo");
+    await expect(footer.locator('a[href="mailto:info@martinsexquizite.co.za"]')).toBeVisible();
+    await expect(footer.locator('a[href="tel:+27833165335"]')).toBeVisible();
+    await expect(footer.locator('a[href="tel:+27822943718"]')).toBeVisible();
+  }
+});

@@ -1,13 +1,14 @@
 import "server-only";
 import nodemailer from "nodemailer";
+import { site } from "@/data/site";
 
 type Attachment = { filename: string; content: Buffer; contentType: string };
 
 function mailConfig() {
   const { ENQUIRY_TO_EMAIL, SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, SMTP_FROM } = process.env;
-  if (!ENQUIRY_TO_EMAIL || !SMTP_HOST || !SMTP_USER || !SMTP_PASS) return null;
+  if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) return null;
   return {
-    to: ENQUIRY_TO_EMAIL,
+    to: ENQUIRY_TO_EMAIL || site.email,
     from: SMTP_FROM || SMTP_USER,
     host: SMTP_HOST,
     port: Number(SMTP_PORT || 465),

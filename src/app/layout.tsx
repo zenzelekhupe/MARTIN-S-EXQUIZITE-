@@ -35,6 +35,7 @@ const structuredData = {
   logo: `${siteUrl}/icon.png`,
   image: `${siteUrl}/opengraph-image.jpg`,
   telephone: site.phones.map((phone) => phone.label),
+  email: site.email,
   vatID: site.vat,
   areaServed: "South Africa",
   address: {

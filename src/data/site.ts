@@ -1,6 +1,6 @@
 /**
- * Company facts, taken from the 2022 business profile.
- * Change a phone number or address here and it updates everywhere on the site.
+ * Company facts, taken from the 2022 business profile and later corrections from the company.
+ * Change a phone number, email or address here and it updates everywhere on the site.
  */
 export const site = {
   name: "Martin’s Exquizite Granite",
@@ -10,8 +10,10 @@ export const site = {
     "Martin’s Exquizite Granite fabricates, supplies and installs granite, marble and engineered stone for homes and businesses in South Africa.",
   phones: [
     { label: "+27 83 316 5335", href: "tel:+27833165335" },
-    { label: "+27 28 294 3718", href: "tel:+27282943718" },
+    { label: "+27 82 294 3718", href: "tel:+27822943718" },
   ],
+  /** Shown on the site, and where the forms are delivered unless ENQUIRY_TO_EMAIL says otherwise. */
+  email: "info@martinsexquizite.co.za",
   /** WhatsApp number in international format, digits only. */
   whatsapp: "27833165335",
   address: {

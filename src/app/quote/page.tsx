@@ -48,6 +48,11 @@ export default async function QuotePage({ searchParams }: Props) {
               </a>
             </p>
           ))}
+          <p>
+            <a className="link" href={`mailto:${site.email}`}>
+              {site.email}
+            </a>
+          </p>
         </aside>
       </div>
     </>

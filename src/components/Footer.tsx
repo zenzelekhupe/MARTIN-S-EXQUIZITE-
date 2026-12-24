@@ -54,6 +54,9 @@ export function Footer() {
                 <a href={phone.href}>{phone.label}</a>
               </li>
             ))}
+            <li>
+              <a href={`mailto:${site.email}`}>{site.email}</a>
+            </li>
           </ul>
           <h2 className={styles.second}>Registered office</h2>
           <address>

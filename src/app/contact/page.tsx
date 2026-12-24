@@ -19,7 +19,7 @@ export default function ContactPage() {
   return (
     <>
       <PageHead title="Contact us">
-        <p className="lead">Call us, send a message, or go straight to a quotation if you already have sizes.</p>
+        <p className="lead">Call us, email us, send a message, or go straight to a quotation if you already have sizes.</p>
         <Link href="/quote" className="btn" data-variant="outline">
           Request a quote
         </Link>
@@ -38,6 +38,14 @@ export default function ContactPage() {
             <a className={`btn ${styles.whatsapp}`} href={whatsapp} target="_blank" rel="noopener">
               <WhatsappLogoIcon size={22} aria-hidden /> WhatsApp us
             </a>
+          </div>
+          <div>
+            <h2>Email</h2>
+            <p>
+              <a className="link" href={`mailto:${site.email}`}>
+                {site.email}
+              </a>
+            </p>
           </div>
           <div>
             <h2>Registered office</h2>
