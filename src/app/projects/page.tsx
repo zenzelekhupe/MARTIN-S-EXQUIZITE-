@@ -9,7 +9,7 @@ import styles from "./projects.module.css";
 export const metadata: Metadata = {
   title: "Our projects and stone inspiration",
   description:
-    "Kitchens from the Martin’s Exquizite Granite company profile, with a gallery of ideas for kitchens, vanities, commercial interiors and memorials.",
+    "Kitchen islands, worktops, vanities and counters by Martin’s Exquizite Granite, with ideas for tables, fireplaces, plaques and memorials.",
   alternates: { canonical: "/projects" },
 };
 
@@ -17,18 +17,18 @@ export default function ProjectsPage() {
   return (
     <>
       <PageHead title="Our projects">
-        <p className="lead">Our own work comes first. Below it is a gallery of ideas to help you plan yours.</p>
+        <p className="lead">Kitchens, vanities and counters we have worked on, photographed on site.</p>
         <ShareButton title="Our projects | Martin’s Exquizite Granite" />
       </PageHead>
-      <section className={`wrap ${styles.own}`} aria-label="Work from our company profile">
-        <ProjectGallery items={companyProjects} source="From our company profile" layout="row" />
+      <section className={`wrap ${styles.own}`} aria-label="Our work">
+        <ProjectGallery items={companyProjects} source="Our work" filters />
       </section>
       <section id="ideas" className="section tone" aria-labelledby="ideas-title">
         <div className="wrap">
           <div className={styles.intro}>
             <h2 id="ideas-title">Ideas in stone</h2>
             <p className="lead">
-              These are royalty-free photographs that show what stone can do. They are not Martin’s projects, and each one is
+              Tables, fireplaces, memorials and more. These are royalty-free photographs, not Martin’s projects, and each one is
               marked as illustrative.
             </p>
           </div>

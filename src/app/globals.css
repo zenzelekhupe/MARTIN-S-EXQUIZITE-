@@ -274,3 +274,16 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Says whether a photograph shows our own work. Sits in the corner of a positioned frame. */
+.photo-source {
+  z-index: 1;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 0.3rem 0.8rem;
+  background: var(--white);
+  color: var(--charcoal);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}

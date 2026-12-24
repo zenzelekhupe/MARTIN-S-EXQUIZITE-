@@ -26,21 +26,24 @@ export default function ServicesPage() {
     <>
       <PageHead title="Made in our plant. Fitted in your space.">
         <p className="lead">
-          We fabricate and install stone for homes, businesses and families marking a memory. Photographs on this page are
-          illustrative.
+          We fabricate and install stone for homes, businesses and families marking a memory. Each photograph says
+          whether it shows our work or is illustrative.
         </p>
       </PageHead>
       <div className={`wrap ${styles.list}`}>
         {services.map((service, index) => (
           <section key={service.slug} id={service.slug} className={styles.service} aria-labelledby={`${service.slug}-title`}>
-            <Image
-              src={service.photo}
-              alt={service.photoAlt}
-              sizes="(max-width: 800px) 100vw, 60vw"
-              style={{ objectPosition: service.focus }}
-              placeholder="blur"
-              preload={index === 0}
-            />
+            <div className={styles.photo}>
+              <Image
+                src={service.photo}
+                alt={service.photoAlt}
+                sizes="(max-width: 800px) 100vw, 60vw"
+                style={{ objectPosition: service.focus }}
+                placeholder="blur"
+                preload={index === 0}
+              />
+              <span className="photo-source">{service.ownWork ? "Our work" : "Illustrative photograph"}</span>
+            </div>
             <div className={styles.body}>
               <h2 id={`${service.slug}-title`}>{service.name}</h2>
               <p>{service.description}</p>

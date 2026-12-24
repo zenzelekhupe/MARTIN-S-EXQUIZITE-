@@ -4,17 +4,15 @@ import { PauseIcon, PlayIcon } from "@phosphor-icons/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import barOnyx from "@/assets/photos/bar-onyx.jpg";
-import kitchenIsland from "@/assets/photos/kitchen-dark-island.jpg";
-import kitchenVase from "@/assets/photos/kitchen-vase-island.jpg";
-import vanity from "@/assets/photos/vanity-breccia.jpg";
+import goldVeinIsland from "@/assets/company/gold-vein-island.jpg";
+import goldVeinSink from "@/assets/company/gold-vein-sink.jpg";
+import twoToneKitchen from "@/assets/company/two-tone-kitchen.jpg";
 import styles from "./Hero.module.css";
 
 const slides = [
-  { image: kitchenIsland, alt: "Dark timber kitchen with a large veined stone island and matching splashback", position: "50% 70%" },
-  { image: vanity, alt: "Bathroom vanity in boldly veined purple and white marble", position: "50% 72%" },
-  { image: barOnyx, alt: "Bar counter in onyx, lit from behind", position: "50% 75%" },
-  { image: kitchenVase, alt: "Brown stone island with a white vase in a timber kitchen", position: "50% 65%" },
+  { image: twoToneKitchen, alt: "Kitchen island with a black veined band beside a white veined top", position: "64% 60%" },
+  { image: goldVeinSink, alt: "Sink with a brass tap, in the same gold-veined surface as the worktop and splashback", position: "78% 45%" },
+  { image: goldVeinIsland, alt: "White kitchen island with gold veins, a lit shelf and four black bar stools", position: "50% 40%" },
 ];
 
 export function Hero() {
@@ -76,7 +74,7 @@ export function Hero() {
         </div>
       </div>
       <div className={styles.foot}>
-        <span>Illustrative photography</span>
+        <span>Photographs of our work</span>
         <button
           type="button"
           onClick={() => {

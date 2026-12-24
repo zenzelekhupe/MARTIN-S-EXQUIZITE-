@@ -11,14 +11,14 @@ import {
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import introPhoto from "@/assets/photos/kitchen-gold-vein.jpg";
+import introPhoto from "@/assets/company/two-tone-island.jpg";
 import texture from "@/assets/stone/black-veined.jpg";
 import { Cta } from "@/components/Cta";
 import { Hero } from "@/components/Hero";
 import { ProjectGallery } from "@/components/ProjectGallery";
 import { ServiceIndex } from "@/components/ServiceIndex";
 import { SlabWall } from "@/components/SlabWall";
-import { companyProjects, inspiration } from "@/data/projects";
+import { companyProjects } from "@/data/projects";
 import styles from "./home.module.css";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -34,7 +34,7 @@ const reasons = [
   { icon: HandshakeIcon, title: "Relationships that last", text: "We work to earn your trust and keep it long after installation." },
 ];
 
-const featuredIdeas = ["vanity-onyx", "kitchen-vase-island", "bar-marble-stools"];
+const featured = ["serving-counter", "glowing-island", "double-vanity"];
 
 export default function HomePage() {
   return (
@@ -68,7 +68,7 @@ export default function HomePage() {
           </div>
           <Image
             src={introPhoto}
-            alt="White kitchen island with rust-coloured veins and a matching splashback"
+            alt="Kitchen island with a black veined band beside a white veined top, both reaching the floor"
             sizes="(max-width: 900px) 100vw, 55vw"
             placeholder="blur"
           />
@@ -78,7 +78,8 @@ export default function HomePage() {
       <section className={styles.products} aria-labelledby="products-title">
         <div className={`wrap ${styles.headRow}`}>
           <h2 id="products-title">Choose your stone</h2>
-          <p className="lead">Each material behaves differently. See what each one is good at, and where it works best.</p>
+          <p className="lead">Each material behaves differently. See what each one is good at, and where it works best. Photographs of
+            materials are illustrative.</p>
         </div>
         <SlabWall />
       </section>
@@ -96,34 +97,27 @@ export default function HomePage() {
       <section className="section tone" aria-labelledby="projects-title">
         <div className="wrap">
           <div className={styles.featured}>
-            <ProjectGallery items={companyProjects.slice(0, 1)} source="From our company profile" layout="single" />
+            <ProjectGallery items={companyProjects.slice(0, 1)} source="Our work" layout="single" />
             <div className="prose">
               <h2 id="projects-title">Featured projects</h2>
               <p className="lead">
-                A cooker wall in pale, veined stone, taken up behind the extractor and matched to the worktops. This kitchen
-                appears in our 2022 company profile.
+                White with gold veins, carried from the worktops to the splashbacks, the sink and the front of the island, where
+                a lit shelf sits under the seating.
               </p>
               <p>
                 <Link href="/projects" className="link">
-                  See our projects
+                  See all our projects
                 </Link>
               </p>
             </div>
           </div>
-          <div className={`${styles.headRow} ${styles.ideas}`}>
-            <h3>Ideas for your own project</h3>
-            <p>
-              These photographs are here for inspiration. They are not our work.{" "}
-              <Link href="/projects#ideas" className="link">
-                See all the ideas
-              </Link>
-            </p>
+          <div className={styles.more}>
+            <ProjectGallery
+              items={companyProjects.filter((item) => featured.includes(item.id))}
+              source="Our work"
+              layout="row"
+            />
           </div>
-          <ProjectGallery
-            items={inspiration.filter((item) => featuredIdeas.includes(item.id))}
-            source="Illustrative photograph"
-            layout="row"
-          />
         </div>
       </section>
 

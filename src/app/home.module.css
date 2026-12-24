@@ -60,9 +60,8 @@
   align-items: center;
 }
 
-.ideas {
-  margin-top: clamp(3.5rem, 7vw, 6rem);
-  margin-bottom: 1.75rem;
+.more {
+  margin-top: clamp(3rem, 5vw, 5rem);
 }
 
 .why {

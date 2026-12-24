@@ -37,4 +37,4 @@ Set these on Vercel under Project > Settings > Environment Variables, then redep
 2. Add an entry to `companyProjects` in `src/data/projects.ts`.
 
 Photographs in `src/assets/photos` and `src/assets/stone` are royalty-free images from Unsplash, listed in `src/assets/PHOTO-SOURCES.md`.
-They are illustrative. Never list one under `companyProjects`.
+They are illustrative. Never list one under `companyProjects`, and set `ownWork: true` in `src/data/services.ts` only for photographs of Martin's own work.

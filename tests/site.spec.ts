@@ -81,6 +81,9 @@ test("stone gallery filters by colour and carries the look into the quote form",
 
 test("project photographs filter, open large and always say where they come from", async ({ page }) => {
   await page.goto("/projects");
+  const own = page.getByRole("region", { name: "Our work" });
+  expect(await own.locator("li").count()).toBeGreaterThan(8);
+  for (const item of await own.locator("li").all()) await expect(item).toContainText("Our work");
   const ideas = page.locator("#ideas");
   for (const item of await ideas.locator("li").all()) await expect(item).toContainText("Illustrative photograph");
   await ideas.getByRole("button", { name: "Memorial stonework" }).click();

@@ -76,17 +76,6 @@
   transform: scale(1.025);
 }
 
-.source {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  padding: 0.3rem 0.8rem;
-  background: var(--white);
-  color: var(--charcoal);
-  font-size: 0.875rem;
-  line-height: 1.5;
-}
-
 .title {
   display: block;
   margin-top: 0.9rem;

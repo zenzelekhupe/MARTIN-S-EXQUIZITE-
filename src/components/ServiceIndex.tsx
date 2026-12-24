@@ -45,6 +45,7 @@ export function ServiceIndex() {
             />
           ) : null,
         )}
+        <span className="photo-source">{services[active].ownWork ? "Our work" : "Illustrative photograph"}</span>
       </div>
     </div>
   );

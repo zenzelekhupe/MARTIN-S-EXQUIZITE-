@@ -1,15 +1,15 @@
 import type { StaticImageData } from "next/image";
-import barBlackEdge from "@/assets/photos/bar-black-edge.jpg";
-import cafeCounter from "@/assets/photos/cafe-counter.jpg";
+import breakfastBar from "@/assets/company/breakfast-bar.jpg";
+import doubleVanity from "@/assets/company/double-vanity.jpg";
+import goldVeinHob from "@/assets/company/gold-vein-hob.jpg";
+import goldVeinSink from "@/assets/company/gold-vein-sink.jpg";
+import servingCounter from "@/assets/company/serving-counter.jpg";
+import twoToneIsland from "@/assets/company/two-tone-island.jpg";
 import fireplaceBlack from "@/assets/photos/fireplace-black.jpg";
-import kitchenDarkWorktop from "@/assets/photos/kitchen-dark-worktop.jpg";
-import kitchenSplashback from "@/assets/photos/kitchen-splashback.jpg";
-import kitchenWaterfall from "@/assets/photos/kitchen-waterfall-island.jpg";
 import memorialCarved from "@/assets/photos/memorial-carved.jpg";
 import plaqueDateStone from "@/assets/photos/plaque-date-stone.jpg";
 import tableBreccia from "@/assets/photos/table-breccia.jpg";
 import tableRound from "@/assets/photos/table-round.jpg";
-import vanityDark from "@/assets/photos/vanity-dark-marble.jpg";
 
 export type Service = {
   slug: string;
@@ -19,6 +19,8 @@ export type Service = {
   tellUs: string;
   photo: StaticImageData;
   photoAlt: string;
+  /** True only for photographs of Martin's own work. Everything else is labelled illustrative. */
+  ownWork?: boolean;
   /** CSS object-position, for photographs whose subject is off centre. */
   focus?: string;
 };
@@ -30,8 +32,9 @@ export const services: Service[] = [
     description:
       "Worktops cut, finished and fitted around your cabinets, sink and hob. We fabricate in granite, marble and engineered stone, and help you choose an edge that suits the kitchen.",
     tellUs: "Rough lengths, sink and hob positions, and the stone you like.",
-    photo: kitchenDarkWorktop,
-    photoAlt: "Stone worktops and splashback in a dark timber kitchen",
+    photo: goldVeinSink,
+    ownWork: true,
+    photoAlt: "Worktop, sink and splashback in one gold-veined pattern, with a brass tap",
   },
   {
     slug: "kitchen-islands",
@@ -39,8 +42,9 @@ export const services: Service[] = [
     description:
       "The island is where a slab shows its pattern best. Take the stone down the sides in a waterfall end, add an overhang for seating, or keep it to a clean, simple top.",
     tellUs: "Island size, seating, and whether you want stone down the sides.",
-    photo: kitchenWaterfall,
-    photoAlt: "Kitchen island with a veined white stone waterfall end",
+    photo: twoToneIsland,
+    ownWork: true,
+    photoAlt: "Kitchen island with a black veined band beside a white veined top, both reaching the floor",
   },
   {
     slug: "bathroom-vanities",
@@ -48,8 +52,9 @@ export const services: Service[] = [
     description:
       "Vanity tops made to the width of your wall, with cut-outs for your basin and taps and matching upstands where you need them.",
     tellUs: "Vanity width and depth, and the basin you have chosen.",
-    photo: vanityDark,
-    photoAlt: "Double vanity in veined dark marble with red basins",
+    photo: doubleVanity,
+    ownWork: true,
+    photoAlt: "Long veined white vanity top with two round basins on timber drawers",
   },
   {
     slug: "splashbacks",
@@ -57,8 +62,9 @@ export const services: Service[] = [
     description:
       "A single run of stone behind the hob or sink, cut around plugs and extractor, so the pattern carries on from the worktop up the wall.",
     tellUs: "Wall height and width, and where the plug points sit.",
-    photo: kitchenSplashback,
-    photoAlt: "Warm veined stone splashback behind a kitchen island with four stools",
+    photo: goldVeinHob,
+    ownWork: true,
+    photoAlt: "Gold-veined splashback behind four gas burners",
   },
   {
     slug: "bar-counters",
@@ -66,8 +72,21 @@ export const services: Service[] = [
     description:
       "Counters for home bars, restaurants and lounges, in stone chosen to handle glasses, spills and late nights.",
     tellUs: "Counter length, height, and whether it is indoors or outdoors.",
-    photo: barBlackEdge,
-    photoAlt: "Edge of a black veined stone bar counter above two dark stools",
+    photo: breakfastBar,
+    ownWork: true,
+    focus: "50% 45%",
+    photoAlt: "White breakfast bar with a waterfall end and dark ribbed front",
+  },
+  {
+    slug: "commercial-stone",
+    name: "Commercial stone surfaces",
+    description:
+      "Reception desks, café counters, washrooms and wall finishes for offices, shops and hospitality. We work alongside your architect, designer or builder.",
+    tellUs: "Drawings if you have them, and the date the site needs to be ready.",
+    photo: servingCounter,
+    ownWork: true,
+    focus: "35% 50%",
+    photoAlt: "Long white serving counter with a ribbed timber front",
   },
   {
     slug: "table-tops",
@@ -87,15 +106,6 @@ export const services: Service[] = [
     tellUs: "The fireplace model and the size of the wall around it.",
     photo: fireplaceBlack,
     photoAlt: "Living room with a large black veined stone panel above the fireplace",
-  },
-  {
-    slug: "commercial-stone",
-    name: "Commercial stone surfaces",
-    description:
-      "Reception desks, café counters, washrooms and wall finishes for offices, shops and hospitality. We work alongside your architect, designer or builder.",
-    tellUs: "Drawings if you have them, and the date the site needs to be ready.",
-    photo: cafeCounter,
-    photoAlt: "Long grey stone café counter in a bright double-height interior",
   },
   {
     slug: "plaques",

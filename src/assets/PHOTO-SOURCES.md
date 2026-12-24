@@ -4,36 +4,18 @@ Internal record of the Unsplash photographs used on the website. Not shown to vi
 
 | Photograph | Photographer | Source |
 | --- | --- | --- |
-| Kitchen dark island | Franco Debartolo | https://unsplash.com/photos/4YHyaVuEISw |
-| Kitchen vase island | Franco Debartolo | https://unsplash.com/photos/yFsop3bwYoA |
-| Kitchen dark worktop | Franco Debartolo | https://unsplash.com/photos/3qDLsz4tCsI |
-| Kitchen waterfall island | Franco Debartolo | https://unsplash.com/photos/xCAMk7wFZC4 |
-| Kitchen splashback | Franco Debartolo | https://unsplash.com/photos/6nQU9e0NL0U |
-| Kitchen gold vein | Franco Debartolo | https://unsplash.com/photos/aoMmn5tDLLA |
 | Kitchen granite | Carl GARTMAN | https://unsplash.com/photos/eUvshcvtULI |
 | Kitchen long island | Point3D Commercial Imaging Ltd. | https://unsplash.com/photos/ERSaP9l-Mtw |
 | Kitchen quartz sink | Salvo Media LLC | https://unsplash.com/photos/OATaOCo01UI |
 | Kitchen green island | Alexey Aladashvili | https://unsplash.com/photos/hE9OVVyZN-Y |
-| Kitchen marble sink | Simona Sergi | https://unsplash.com/photos/EkEJRxZloKI |
-| Kitchen black stools | Brian Zajac | https://unsplash.com/photos/T-fBXRLaCrc |
-| Kitchen plant worktop | Bill Ringer | https://unsplash.com/photos/2BI6mino4eY |
 | Quartz mitred edge | Ceba Solutions | https://unsplash.com/photos/hlLXymONM5U |
 | Terrazzo splashback | Clay Banks | https://unsplash.com/photos/uOnV307bZJw |
-| Vanity dark marble | Ela De Pure | https://unsplash.com/photos/fTcI7Ji5k2Q |
 | Vanity breccia | Ela De Pure | https://unsplash.com/photos/GqlosWVi5zo |
-| Vanity onyx | Horizon Eye | https://unsplash.com/photos/d2FZKMgAtKQ |
-| Vanity long stone | Peter Muniz | https://unsplash.com/photos/VJ1pilUtw9o |
-| Vanity stone basin | Peter Muniz | https://unsplash.com/photos/sZe-X5IguE0 |
-| Vanity green | Zac Gudakov | https://unsplash.com/photos/FPim6ZLM6fc |
 | Fireplace black | Franco Debartolo | https://unsplash.com/photos/JxCRZNW3Ye4 |
 | Fireplace white | Franco Debartolo | https://unsplash.com/photos/FFTB4Lpq7uI |
 | Bar onyx | Edi Libedinsky | https://unsplash.com/photos/7rjfWvO5tz0 |
-| Bar black edge | Panos Katsigiannis | https://unsplash.com/photos/1aNtKMsNpRM |
-| Bar marble stools | Intricate Explorer | https://unsplash.com/photos/xdXjX_ACpw0 |
-| Cafe counter | eran design | https://unsplash.com/photos/AzxP-xLocmQ |
 | Cafe green wall | Ilia Bronskiy | https://unsplash.com/photos/mRcEgkR0Edk |
 | Lobby reception | Aalo Lens | https://unsplash.com/photos/Ey3xBOzagPY |
-| Lobby corridor | Aalo Lens | https://unsplash.com/photos/1PXsFfTbEcI |
 | Table round | Clay Banks | https://unsplash.com/photos/4tYCKtVrjzs |
 | Table breccia | Panos Katsigiannis | https://unsplash.com/photos/tFXXwPhSoJc |
 | Plaque date stone | Jon Tyson | https://unsplash.com/photos/2yQnPZUNLu4 |

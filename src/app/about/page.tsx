@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import profileDark from "@/assets/company/profile-dark-kitchen.jpg";
-import hero from "@/assets/photos/lobby-corridor.jpg";
+import kitchen from "@/assets/company/gold-vein-island.jpg";
+import hero from "@/assets/company/serving-counter.jpg";
 import { Cta } from "@/components/Cta";
 import { PageHead } from "@/components/PageHead";
 import { addressLine, site } from "@/data/site";
@@ -35,7 +35,7 @@ export default function AboutPage() {
       </PageHead>
       <Image
         src={hero}
-        alt="Corridor clad in large panels of warm, textured stone"
+        alt="Long white serving counter with a ribbed timber front, one of our projects"
         className={styles.banner}
         sizes="100vw"
         preload
@@ -67,12 +67,12 @@ export default function AboutPage() {
           </div>
           <figure>
             <Image
-              src={profileDark}
-              alt="Kitchen with a pale veined stone splashback, steel extractor and dark glossy cabinets"
+              src={kitchen}
+              alt="White kitchen island with gold veins, a lit shelf and four black bar stools"
               sizes="(max-width: 900px) 100vw, 40vw"
               placeholder="blur"
             />
-            <figcaption>A kitchen from our 2022 company profile.</figcaption>
+            <figcaption>A kitchen from our own projects.</figcaption>
           </figure>
         </div>
       </section>

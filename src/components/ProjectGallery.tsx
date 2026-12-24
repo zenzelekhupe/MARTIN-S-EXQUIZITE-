@@ -9,7 +9,7 @@ import styles from "./ProjectGallery.module.css";
 type Props = {
   items: GalleryItem[];
   /** Printed on every photograph, so its origin is clear wherever it is seen. */
-  source: "From our company profile" | "Illustrative photograph";
+  source: "Our work" | "Illustrative photograph";
   filters?: boolean;
   layout?: "masonry" | "row" | "single";
 };
@@ -19,6 +19,7 @@ export function ProjectGallery({ items, source, filters = false, layout = "mason
   const [current, setCurrent] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
 
+  const present = categories.filter((name) => items.some((entry) => entry.categories.includes(name)));
   const visible = category === "All" ? items : items.filter((item) => item.categories.includes(category));
   const item = current === null ? null : visible[current];
 
@@ -37,7 +38,7 @@ export function ProjectGallery({ items, source, filters = false, layout = "mason
     <>
       {filters && (
         <div className={styles.filters} role="group" aria-label="Filter by category">
-          {(["All", ...categories] as const).map((name) => (
+          {(["All", ...present] as const).map((name) => (
             <button key={name} type="button" aria-pressed={name === category} onClick={() => setCategory(name)}>
               {name}
             </button>
@@ -55,7 +56,7 @@ export function ProjectGallery({ items, source, filters = false, layout = "mason
                   placeholder="blur"
                   sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw"
                 />
-                <span className={styles.source}>{source}</span>
+                <span className="photo-source">{source}</span>
               </span>
               <span className={styles.title}>{entry.title}</span>
               <span className={styles.text}>{entry.description}</span>
