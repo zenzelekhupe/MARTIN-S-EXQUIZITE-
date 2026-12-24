@@ -18,8 +18,11 @@ export const site = {
     city: "Vereeniging",
     country: "South Africa",
   },
-  /** What the map searches for. The suburb is left out because the profile's spelling is not on the map. */
-  mapQuery: "72 David Street, Vereeniging, South Africa",
+  /**
+   * What the map shows. Google cannot place the street address (it lands in Vanderbijlpark), so this is the town.
+   * Once the location is confirmed, put its coordinates in `query`, set `zoom` to 16 and `exact` to true.
+   */
+  map: { query: "Vereeniging, South Africa", zoom: 12, exact: false as boolean },
 } as const;
 
 export const addressLine = `${site.address.street}, ${site.address.suburb}, ${site.address.city}, ${site.address.country}`;

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   const whatsapp = whatsappLink("Hello, I would like to enquire about stone for a project.");
-  const map = encodeURIComponent(site.mapQuery);
+  const map = encodeURIComponent(site.map.query);
   return (
     <>
       <PageHead title="Contact us">
@@ -66,13 +66,14 @@ export default function ContactPage() {
       </div>
       <section className={styles.map} aria-label="Map">
         <iframe
-          title={`Map showing ${addressLine}`}
-          src={`https://www.google.com/maps?q=${map}&z=15&output=embed`}
+          title={`Map showing ${site.map.exact ? addressLine : site.address.city}`}
+          src={`https://www.google.com/maps?q=${map}&z=${site.map.zoom}&output=embed`}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
           allowFullScreen
         />
         <p className="wrap">
+          {!site.map.exact && "This map shows the town. Please call us for directions before you visit. "}
           <a className="link" href={`https://www.google.com/maps/search/?api=1&query=${map}`} target="_blank" rel="noopener">
             Open in Google Maps
           </a>
